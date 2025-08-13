@@ -1,0 +1,148 @@
+:root {
+    --bg-color: #f0f8ff;
+    --text-color: #333;
+    --primary-color: #6c5ce7;
+    --secondary-color: #a29bfe;
+    --accent-color: #fdcb6e;
+    --success-color: #00b894;
+    --error-color: #d63031;
+    --card-bg: #ffffff;
+    --font-family: 'Fredoka', sans-serif;
+    --border-radius: 20px;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+}
+
+body.dark-mode {
+    --bg-color: #1d1d1d;
+    --text-color: #f0f8ff;
+    --primary-color: #a29bfe;
+    --secondary-color: #6c5ce7;
+    --card-bg: #2d2d2d;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.4s, color 0.4s;
+    overflow-x: hidden;
+}
+
+/* --- Theme Toggler --- */
+#theme-toggler {
+    position: fixed; top: 20px; right: 20px; background-color: var(--card-bg);
+    border-radius: 20px; padding: 5px; cursor: pointer; z-index: 1001; display: flex; box-shadow: var(--shadow);
+}
+#theme-toggler i { padding: 5px; font-size: 1rem; transition: color 0.4s; }
+.fa-sun { color: #fdcb6e; } .fa-moon { color: #6c5ce7; }
+body.dark-mode .fa-sun { color: #6c5ce7; } body.dark-mode .fa-moon { color: #fdcb6e; }
+
+/* --- Hero Section --- */
+.hero {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white; text-align: center; padding: 20px; position: relative; overflow: hidden;
+}
+.hero-bg-shapes .shape {
+    position: absolute; background: rgba(255, 255, 255, 0.1); border-radius: 50%;
+    animation: float 20s infinite linear;
+}
+.shape1 { width: 200px; height: 200px; top: 10%; left: 10%; }
+.shape2 { width: 100px; height: 100px; bottom: 15%; right: 15%; animation-duration: 25s; }
+.shape3 { width: 50px; height: 50px; top: 20%; right: 30%; animation-duration: 15s; }
+@keyframes float { 0% { transform: translateY(0) rotate(0deg); } 100% { transform: translateY(-1000px) rotate(360deg); } }
+
+.hero-content { z-index: 1; }
+.hero h1 { font-size: clamp(2.5rem, 8vw, 5rem); font-weight: 700; line-height: 1.1; margin-bottom: 1rem; }
+.hero p { font-size: clamp(1rem, 3vw, 1.3rem); max-width: 600px; margin: 0 auto 2.5rem auto; opacity: 0.9; }
+.cta-button {
+    background: var(--accent-color); color: #333; padding: 15px 40px; border-radius: 50px;
+    text-decoration: none; font-weight: 600; font-size: 1.2rem; transition: transform 0.2s, box-shadow 0.2s;
+}
+.cta-button:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+
+/* --- Island Structure --- */
+.island {
+    padding: 100px 20px; min-height: 100vh; display: flex; justify-content: center; align-items: center;
+    position: relative; overflow: hidden;
+}
+.island-content { width: 100%; max-width: 900px; text-align: center; }
+.island h2 { font-size: clamp(2rem, 6vw, 3.5rem); margin-bottom: 1rem; color: var(--primary-color); }
+.island-intro { font-size: 1.2rem; opacity: 0.8; margin-bottom: 40px; }
+
+#island-respect { background-color: var(--bg-color); }
+#island-identity { background-color: #eef2f7; }
+body.dark-mode #island-identity { background-color: #252525; }
+#island-myths { background-color: var(--bg-color); }
+#island-care { background-color: #eef2f7; }
+body.dark-mode #island-care { background-color: #252525; }
+
+/* --- Chat Interactivo --- */
+.interactive-chat { background: var(--card-bg); border-radius: var(--border-radius); box-shadow: var(--shadow); padding: 20px; max-width: 500px; margin: auto; }
+.chat-display { height: 250px; overflow-y: auto; margin-bottom: 20px; padding: 10px; border-bottom: 2px solid #eee; }
+body.dark-mode .chat-display { border-bottom-color: #333; }
+.chat-message { padding: 10px 15px; border-radius: 15px; margin-bottom: 10px; max-width: 80%; animation: slideIn 0.3s ease-out; }
+.bot-message { background: var(--secondary-color); color: white; float: left; clear: both; }
+.user-message { background: var(--accent-color); color: #333; float: right; clear: both; }
+.chat-options { display: flex; flex-direction: column; gap: 10px; }
+.chat-option-btn {
+    background: var(--primary-color); color: white; border: none; padding: 15px;
+    border-radius: 10px; cursor: pointer; font-family: var(--font-family); font-size: 1rem; transition: background-color 0.2s;
+}
+.chat-option-btn:hover { background: var(--secondary-color); }
+@keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* --- Constelación --- */
+.constellation-container { position: relative; width: 100%; max-width: 500px; height: 300px; margin: 40px auto; }
+.star {
+    position: absolute; width: 25px; height: 25px; background: var(--accent-color);
+    border-radius: 50%; cursor: pointer; transition: transform 0.3s;
+    animation: twinkle 2s infinite ease-in-out;
+}
+.star:hover { transform: scale(1.5); }
+@keyframes twinkle { 50% { opacity: 0.5; transform: scale(0.8); } }
+.info-box { background: var(--card-bg); padding: 20px; border-radius: var(--border-radius); box-shadow: var(--shadow); margin-top: 20px; }
+
+/* --- Flashcards --- */
+.flashcard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; perspective: 1500px; }
+.flashcard { background-color: transparent; height: 300px; cursor: pointer; }
+.flashcard-inner {
+    position: relative; width: 100%; height: 100%; transition: transform 0.8s; transform-style: preserve-3d;
+    box-shadow: var(--shadow); border-radius: var(--border-radius);
+}
+.flashcard.is-flipped .flashcard-inner { transform: rotateY(180deg); }
+.flashcard-front, .flashcard-back {
+    position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden;
+    border-radius: var(--border-radius); display: flex; justify-content: center; align-items: center; text-align: center; padding: 20px; font-size: 1.3rem; font-weight: 500;
+}
+.flashcard-front { background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white; }
+.flashcard-back { transform: rotateY(180deg); flex-direction: column; }
+.flashcard[data-answer="myth"] .flashcard-back { background-color: var(--error-color); color: white; }
+.flashcard[data-answer="reality"] .flashcard-back { background-color: var(--success-color); color: white; }
+.answer-banner { font-size: 1.8rem; font-weight: 700; margin-bottom: 15px; }
+.explanation { font-size: 1rem; font-weight: 400; }
+
+/* --- Autocuidado --- */
+.treasure-chest-container { display: flex; justify-content: center; gap: 40px; margin-top: 40px; }
+.treasure-item { cursor: pointer; text-align: center; transition: transform 0.2s; }
+.treasure-item:hover { transform: scale(1.1); }
+.treasure-icon { font-size: 4rem; color: var(--primary-color); margin-bottom: 10px; }
+.treasure-item p { font-weight: 600; }
+
+/* --- Modal --- */
+.modal {
+    display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.5); align-items: center; justify-content: center;
+}
+.modal-content {
+    background: var(--card-bg); padding: 40px; border-radius: var(--border-radius);
+    text-align: center; max-width: 500px; position: relative; animation: zoomIn 0.3s;
+}
+.close-button { position: absolute; top: 15px; right: 20px; font-size: 2rem; cursor: pointer; }
+@keyframes zoomIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* --- Footer --- */
+footer { background: var(--bg-color); text-align: center; padding: 40px 20px; border-top: 1px solid var(--secondary-color); }

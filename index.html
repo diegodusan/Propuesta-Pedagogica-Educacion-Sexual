@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Aventura del Autodescubrimiento</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/4a9d7dd5a1.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <div id="theme-toggler">
+        <i class="fas fa-sun"></i>
+        <i class="fas fa-moon"></i>
+    </div>
+
+    <header class="hero">
+        <div class="hero-bg-shapes">
+            <div class="shape shape1"></div>
+            <div class="shape shape2"></div>
+            <div class="shape shape3"></div>
+        </div>
+        <div class="hero-content">
+            <h1 id="hero-title">La Aventura del <br>Autodescubrimiento</h1>
+            <p id="hero-subtitle">Un viaje increíble para conocerte, respetarte y celebrar quién eres. ¿Estás listo/a para explorar?</p>
+            <a href="#adventure-map" class="cta-button">¡Comenzar Aventura!</a>
+        </div>
+    </header>
+
+    <main id="adventure-map">
+
+        <section class="island" id="island-respect">
+            <div class="island-content">
+                <h2 id="island1-title">Isla del Diálogo Respetuoso</h2>
+                <p class="island-intro" id="island1-intro">¡Bienvenido/a a la primera parada! Aquí practicaremos cómo hablar con nuestros amigos de forma respetuosa. ¡Tus palabras tienen poder!</p>
+                <div class="interactive-chat">
+                    <div class="chat-display">
+                        </div>
+                    <div class="chat-options">
+                        </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="island" id="island-identity">
+            <div class="island-content">
+                <h2 id="island2-title">El Cosmos de las Identidades</h2>
+                <p class="island-intro" id="island2-intro">Cada persona es una galaxia única. Toca las estrellas para descubrir los elementos que nos hacen ser quienes somos. ¡No hay dos constelaciones iguales!</p>
+                <div class="constellation-container">
+                    <div class="star" style="top: 15%; left: 20%;" data-title="Identidad de Género" data-text="Es cómo te sientes en tu interior, ya sea niño, niña, ambos o ninguno. ¡Es tu sentimiento personal y es súper válido!"></div>
+                    <div class="star" style="top: 30%; left: 70%;" data-title="Orientación Afectiva" data-text="Se refiere a quién te atrae románticamente o de quién te enamoras. ¡El amor viene en todos los colores del arcoíris!"></div>
+                    <div class="star" style="top: 65%; left: 10%;" data-title="Expresión de Género" data-text="Es cómo decides mostrar tu género al mundo: con tu ropa, tu peinado o tus gustos. ¡Exprésate como te haga más feliz!"></div>
+                    <div class="star" style="top: 80%; left: 60%;" data-title="Sexo Biológico" data-text="Son las características físicas con las que nacemos. Es una parte de nosotros, ¡pero no define toda nuestra identidad!"></div>
+                </div>
+                <div id="constellation-info-box" class="info-box">
+                    <h3 id="info-box-title">Toca una estrella</h3>
+                    <p id="info-box-text">Para aprender más sobre ella.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="island" id="island-myths">
+            <div class="island-content">
+                <h2 id="island3-title">El Laboratorio de Mitos</h2>
+                <p class="island-intro" id="island3-intro">Algunas ideas sobre la sexualidad son falsas. ¡Gira las tarjetas para descubrir cuáles son mitos y cuáles son realidades!</p>
+                <div class="flashcard-grid">
+                    <div class="flashcard" data-answer="myth">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front"><p>Los celos son una prueba de amor.</p></div>
+                            <div class="flashcard-back"><div class="answer-banner">¡MITO!</div><p class="explanation">El amor se basa en la confianza y el respeto. Los celos pueden ser una señal de inseguridad, no de amor.</p></div>
+                        </div>
+                    </div>
+                    <div class="flashcard" data-answer="reality">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front"><p>Tienes derecho a decidir sobre tu propio cuerpo.</p></div>
+                            <div class="flashcard-back"><div class="answer-banner">¡REALIDAD!</div><p class="explanation">¡Totalmente! Tu cuerpo es tuyo y nadie puede obligarte a hacer algo que no quieras. Eso se llama autonomía corporal.</p></div>
+                        </div>
+                    </div>
+                    <div class="flashcard" data-answer="myth">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front"><p>Solo las niñas pueden ser sensibles y solo los niños pueden ser fuertes.</p></div>
+                            <div class="flashcard-back"><div class="answer-banner">¡GRAN MITO!</div><p class="explanation">¡Todas las personas podemos ser sensibles y fuertes a la vez! Las emociones no tienen género.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="island" id="island-care">
+            <div class="island-content">
+                <h2 id="island4-title">El Templo del Autocuidado</h2>
+                 <p class="island-intro" id="island4-intro">Cuidarte es el acto de amor más importante. Abre los cofres para encontrar tesoros que te ayudarán a sentirte genial por dentro y por fuera.</p>
+                <div class="treasure-chest-container">
+                    <div class="treasure-item" data-title="Cuidado Emocional" data-text="Hablar de tus sentimientos, dibujar, escuchar música o pedir un abrazo son formas geniales de cuidar tu corazón.">
+                        <i class="fas fa-heart treasure-icon"></i>
+                        <p>Emociones</p>
+                    </div>
+                     <div class="treasure-item" data-title="Cuidado Físico" data-text="Dormir bien, comer frutas y verduras, mover tu cuerpo y mantener una buena higiene te dan la energía para tus aventuras.">
+                        <i class="fas fa-running treasure-icon"></i>
+                         <p>Cuerpo</p>
+                    </div>
+                    <div class="treasure-item" data-title="Cuidado Digital" data-text="Ser amable en línea, no compartir información personal y hablar con un adulto si algo te incomoda te mantiene seguro en internet.">
+                        <i class="fas fa-shield-alt treasure-icon"></i>
+                         <p>Online</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+    
+    <div id="treasure-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h3 id="modal-title">Tesoro Descubierto</h3>
+            <p id="modal-text">Contenido del tesoro.</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>✨ La aventura más grande es ser tú mismo/a. ¡Sigue explorando! ✨</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
