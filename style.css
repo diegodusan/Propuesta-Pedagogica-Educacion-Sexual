@@ -31,14 +31,41 @@ body {
     overflow-x: hidden;
 }
 
-/* --- Theme Toggler --- */
-#theme-toggler {
-    position: fixed; top: 20px; right: 20px; background-color: var(--card-bg);
-    border-radius: 20px; padding: 5px; cursor: pointer; z-index: 1001; display: flex; box-shadow: var(--shadow);
+/* --- Global Controls --- */
+#global-controls {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
-#theme-toggler i { padding: 5px; font-size: 1rem; transition: color 0.4s; }
+#theme-toggler, #audio-toggler {
+    background-color: var(--card-bg);
+    border-radius: 50%;
+    padding: 10px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    width: 45px;
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#theme-toggler i, #audio-toggler i {
+    font-size: 1.2rem;
+    transition: color 0.4s, transform 0.3s;
+}
+#audio-toggler .fa-volume-off { display: none; }
+#audio-toggler.active .fa-volume-up { display: inline-block; }
+#audio-toggler.active .fa-volume-off { display: none; }
+#audio-toggler:not(.active) .fa-volume-up { display: none; }
+#audio-toggler:not(.active) .fa-volume-off { display: inline-block; color: var(--error-color); }
+
 .fa-sun { color: #fdcb6e; } .fa-moon { color: #6c5ce7; }
 body.dark-mode .fa-sun { color: #6c5ce7; } body.dark-mode .fa-moon { color: #fdcb6e; }
+
 
 /* --- Hero Section --- */
 .hero {
